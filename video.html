@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Slaanesh · Crônicas do Abismo</title>
+<style>
+@font-face{font-family:SpecialEliteLT;src:url(assets/fonts/SpecialElite.ttf)}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif;color:#eee}
+#palco{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#3a2240}
+#bg,#po{position:absolute;inset:0;width:1920px;height:1080px}
+#pers{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;will-change:transform}
+#vin{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 60%,rgba(20,4,26,.34) 100%)}
+#cap{display:none;position:absolute;left:50%;top:50%;min-width:900px;padding:58px 110px 64px;text-align:center;border-radius:10px;background:linear-gradient(#5b1c5e,#3b0f45);
+  border:7px solid #e0b15a;box-shadow:0 0 0 7px #2a0a33,0 0 0 11px #b98434,0 40px 90px rgba(0,0,0,.55)}
+#capn{font:700 40px/1 Georgia,serif;letter-spacing:.34em;margin-right:-.34em;color:#ffb5e6}
+#capl{height:4px;margin:26px auto;width:420px;background:#e0b15a}
+#capt{font:700 108px/1.04 Georgia,'Times New Roman',serif;color:#ffe3a6;text-shadow:0 5px 0 #22062b;white-space:nowrap}
+#lt{display:none;position:absolute;left:130px;top:830px;height:150px;transform-origin:10% 50%}
+.ltp{position:relative;height:150px;display:flex;align-items:center;gap:30px;padding:0 34px 0 12px;border-radius:75px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.ltav{flex:none;width:126px;height:126px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(0,0,0,.35);background:#000}
+.ltav img{width:100%;height:100%;object-fit:cover;display:block}
+.ltnm,.regua{flex:none;height:150px;display:flex;align-items:center;font:400 54px/1 SpecialEliteLT,'Courier New',monospace;color:#161210;white-space:nowrap;padding-top:6px}
+.regua{position:absolute;visibility:hidden;left:0;top:0}
+.ltbt{flex:none;width:270px;height:94px;border-radius:47px;background:#c8211b;color:#fff;display:flex;align-items:center;justify-content:center;font:400 44px Impact,'Arial Black',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ltbt.ok{background:#3b3b3b}.ltbl{flex:none;width:96px;height:96px;transform-origin:50% 8%}.ltfx{position:absolute;top:75px;left:0}
+.ltsp{position:absolute;width:10px;height:10px;border-radius:50%;background:#ff4a1a;box-shadow:0 0 10px #ffb347}
+#ltcur{display:none;position:absolute;left:0;top:0;transform-origin:10% 5%}
+#ui{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 16px;background:linear-gradient(transparent,rgba(18,8,24,.92) 45%);transition:opacity .25s}
+#ui button{background:#c2358f;color:#fff;border:0;border-radius:8px;font:700 18px system-ui;width:56px;height:38px;cursor:pointer}
+#bar{position:relative;flex:1;height:14px;background:#3a2745;border-radius:7px;cursor:pointer}#prog{height:100%;background:#c2358f;border-radius:7px}
+#bar i{position:absolute;top:0;bottom:0;width:2px;background:#ffd98a}#bar i.cta{background:#22e07a;top:-6px;bottom:-6px;width:4px}
+body.render #ui{display:none}
+body.limpo #ui{opacity:0;pointer-events:none}body.limpo{cursor:none}
+</style></head><body>
+<div id="palco"><canvas id="bg" width="1920" height="1080"></canvas><img id="pers" alt=""><canvas id="po" width="1920" height="1080"></canvas><div id="vin"></div>
+<div id="cap"><div id="capn"></div><div id="capl"></div><div id="capt"></div></div>
+<div id="lt"><div class="ltp"><div class="ltav"><img src="assets/cta/avatar.jpg" alt=""></div><div class="ltnm"></div><div class="ltbt">INSCREVER</div>
+<div class="ltbl"><svg viewBox="0 0 24 24" style="display:block;width:100%;height:100%;fill:#ffc21a;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))"><path d="M12 2.2a1.6 1.6 0 0 0-1.6 1.6v.6A6.2 6.2 0 0 0 5.8 10.4v4.8L3.6 17.6v1.2h16.8v-1.2l-2.2-2.4v-4.8a6.2 6.2 0 0 0-4.6-6v-.6A1.6 1.6 0 0 0 12 2.2zM9.6 19.8a2.4 2.4 0 0 0 4.8 0z"/></svg></div>
+<div class="ltfx"></div><span class="regua">Crônicas do Abismo</span></div></div>
+<div id="ltcur"><svg viewBox="0 0 24 24" width="90" height="90"><path d="M4 2.5l15 8.3-6.4 1.6L9.4 19z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+</div>
+<div id="ui"><button id="bp">▶</button><div id="bar"><div id="prog"></div></div><span id="tm"></span><button id="bt" title="Tela cheia (F)">⛶</button></div>
+<script src="dados.js"></script><script src="player.js"></script></body></html>

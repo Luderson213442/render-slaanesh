@@ -1,0 +1,72 @@
+name: render
+
+# Renderiza o player HTML em 60 trechos (20 jobs x 3 processos, runner de 4 vCPUs) e junta com a narração.
+on:
+  workflow_dispatch:
+    inputs:
+      quadros:
+        description: total de quadros (30 fps)
+        default: "63708"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: dependências
+        run: |
+          echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+          for t in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq -o Acquire::Retries=5 ffmpeg ttf-mscorefonts-installer fontconfig && break; echo "apt falhou ($t), tentando de novo"; sleep 20; done
+          sudo fc-cache -f >/dev/null
+          pip install -q playwright==1.48.0
+          python -m playwright install --with-deps chromium >/dev/null
+      - name: render
+        run: |
+          F=${{ inputs.quadros }}; P=60; J=${{ matrix.job }}
+          for w in 0 1 2; do
+            k=$((J*3+w)); a=$((F*k/P)); b=$((F*(k+1)/P))
+            python render.py --ini $a --fim $b --out chunk_$(printf %02d $k).mp4 > log_$k.txt 2>&1 &
+          done
+          wait
+          tail -n 3 log_*.txt
+          ls -la chunk_*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.job }}
+          path: chunk_*.mp4
+          retention-days: 3
+
+  juntar:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: chunks
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: juntar
+        run: |
+          ls chunks | sort | sed "s#^#file 'chunks/#; s#\$#'#" > lista.txt
+          wc -l lista.txt
+          ffmpeg -v error -y -f concat -safe 0 -i lista.txt -i audio.m4a -map 0:v -map 1:a -c copy -movflags +faststart slaanesh.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 slaanesh.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slaanesh-final
+          path: slaanesh.mp4
+          retention-days: 7
