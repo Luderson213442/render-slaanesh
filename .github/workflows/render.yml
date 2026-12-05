@@ -6,7 +6,7 @@ on:
     inputs:
       quadros:
         description: total de quadros (30 fps)
-        default: "63708"
+        default: "63654"
 
 permissions:
   contents: read
